@@ -1,0 +1,8 @@
+ray[default]==2.58.0
+pydantic==2.12.5
+fastapi==0.115.12
+httpx==0.28.1
+uvicorn==0.34.3
+pytest==8.4.2
+pytest-timeout==2.4.0
+torch==2.8.0+cpu

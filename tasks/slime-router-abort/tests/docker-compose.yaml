@@ -1,0 +1,9 @@
+# Harbor 0.23.0 starts separate verifiers from tests/ and skips test upload.
+# Reuse the baseline dependency image; expose grading files only to this container.
+services:
+  main:
+    build:
+      context: ../environment
+      dockerfile: Dockerfile
+    volumes:
+      - .:/tests:ro

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "miles-worker-lifecycle",
+  "title": "Bound command workers release ports and preserve shutdown semantics",
+  "version": "0.1.0",
+  "scope": "reduced-production-component-with-real-ray",
+  "source": {
+    "repo": "radixark/miles",
+    "pr": 3718,
+    "url": "https://github.com/radixark/miles/pull/3718",
+    "base_commit": "23d41d711f3b80544fda655898ed4f051ed644fe",
+    "head_commit": "cf6d633cc4dd15da49f86bb41fcc0b9ebb645bd1",
+    "merge_commit": "833d5bf78bf396744e7abcdcfd6657e534ecbd6c",
+    "merged_at": "2026-09-28T03:13:26Z",
+    "first_public_at": "2026-09-24T17:23:20Z",
+    "first_public_evidence": "Predecessor PR https://github.com/radixark/miles/pull/3687 created_at publicly described the same occupied-port problem and alternative solution. Target PR #3718 opened 2026-09-26T00:15:16Z. These are earliest observed public records, not an exhaustive branch/fork exposure audit.",
+    "retrieved_at": "2026-10-02",
+    "ai_assistance": "PR body discloses Generated with Claude Code.",
+    "target_pr_opened_at": "2026-09-26T00:15:16Z",
+    "related_prs": [
+      "https://github.com/radixark/miles/pull/3687"
+    ]
+  },
+  "allowed_paths": [
+    "miles/utils/workers/command_actor.py",
+    "miles/utils/workers/ray_worker_manager.py",
+    "miles/utils/workers/worker_spec.py"
+  ],
+  "image_tag": "ai-infra-bench/miles-worker-lifecycle:dev",
+  "timeout_seconds": 180,
+  "shm_size_mb": 256,
+  "memory_mb": 4096,
+  "cpus": 4,
+  "expected_noop_failure_tests": [
+    "test_lifecycle::test_owner_death_releases_all_worker_ports",
+    "test_lifecycle::test_graceful_shutdown_finishes_handlers_and_preserves_arguments",
+    "test_lifecycle::test_external_actor_sigkill_releases_command_port",
+    "test_lifecycle::test_signal_exit_status_is_preserved[15]",
+    "test_lifecycle::test_signal_exit_status_is_preserved[9]",
+    "test_lifecycle::test_signal_exit_status_is_preserved[11]"
+  ],
+  "limitations": [
+    "Historical public PR with disclosed AI assistance; no claim of uncontaminated provenance or frontier-model difficulty.",
+    "Reduced source dependency closure: real Ray actors, real TCP listeners, POSIX signals and Linux parent-death binding; no training, GPU kernels, SGLang server, Kubernetes or multi-node execution.",
+    "External SIGKILL test uses a local call-transport adapter around production post_setup; owner-death and graceful-shutdown tests use real Ray.",
+    "Reference test qualification is on Linux ARM64 Docker; AMD64 deployment requires separate qualification.",
+    "No frontier-model agent baseline has been run.",
+    "Fresh verifier and readonly test assets do not prevent arbitrary Python candidate code from attacking the in-process pytest/JUnit grader; this is not adversarially hardened evaluation."
+  ],
+  "task_family": "slime-miles-command-worker-lifecycle"
+}

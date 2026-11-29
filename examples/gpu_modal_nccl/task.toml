@@ -1,0 +1,32 @@
+version = "1.0"
+
+[metadata]
+author_name = "AI Infra Bench"
+difficulty = "unknown"
+category = "software-engineering"
+tags = ["vllm", "nccl", "weight-transfer", "post-training", "concurrency", "gpu", "component"]
+
+[agent]
+timeout_sec = 3600
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 720
+network_mode = "no-network"
+
+[environment]
+build_timeout_sec = 2400
+cpus = 4
+memory_mb = 16384
+storage_mb = 32768
+gpus = 2
+allow_internet = false
+network_mode = "no-network"
+
+[[artifacts]]
+source = "/workspace/vllm/distributed/weight_transfer/nccl_common.py"
+[[artifacts]]
+source = "/workspace/vllm/model_executor/determinism/batch_invariant.py"
+[[artifacts]]
+source = "/workspace/vllm/utils/nccl.py"

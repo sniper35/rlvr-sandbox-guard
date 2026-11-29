@@ -1,0 +1,11 @@
+--- a/miles/utils/workers/command_actor.py
++++ b/miles/utils/workers/command_actor.py
+@@ -19,7 +19,7 @@
+         assert self._process is None, "CommandActor.run can only be called once"
+ 
+         logger.info(f"CommandActor launches subprocess cmd={cmd!r} env_names={sorted(envs)}")
+-        self._process = process_utils.launch_bound_subprocess(["/bin/sh", "-c", cmd], envs=envs)
++        self._process = process_utils.launch_bound_subprocess(["/bin/sh", "-c", f"exec {cmd}"], envs=envs)
+ 
+         threading.Thread(target=self._babysit, args=(self._process,), daemon=True).start()
+ 

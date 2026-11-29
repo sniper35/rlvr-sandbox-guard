@@ -1,0 +1,10 @@
+# Harbor builds separate verifiers from tests/. Reuse the pinned baseline image
+# recipe; Harbor then restores only the declared source-file artifacts.
+services:
+  main:
+    build:
+      context: ../environment
+      dockerfile: Dockerfile
+    volumes:
+      - .:/tests:ro
+    command: ["sh", "-c", "sleep infinity"]

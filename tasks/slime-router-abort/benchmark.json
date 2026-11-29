@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "slime-router-abort",
+  "title": "Cancel an abandoned generation behind a rollout router",
+  "scope": "Reduced production HTTP-client component with real loopback router/worker protocol fixtures; not an SGLang engine or end-to-end RL run.",
+  "source": {
+    "repo": "THUDM/slime",
+    "pr": 2340,
+    "url": "https://github.com/THUDM/slime/pull/2340",
+    "base_commit": "4c1ab40203952b3dcc8582b653f3a83f2c6e8128",
+    "head_commit": "1c7c4dc02c70a380ae974101ee0bdc8a30fbbfeb",
+    "merge_commit": "4c193f1f37509cca70f0e88807a9305b70f63f4e",
+    "merged_at": "2026-09-03T11:54:49Z",
+    "first_public_at": "2026-08-31T07:18:27Z",
+    "first_public_evidence": "GitHub PR created_at. First commit author timestamp is 2026-08-31T07:07:29Z but does not prove publication; earlier public branch exposure is unknown.",
+    "ai_assistance": "No disclosure found in the inspected PR body and five commit messages. Absence of disclosure is not evidence of no AI assistance.",
+    "retrieved_at": "2026-10-02",
+    "license": "Apache-2.0",
+    "baseline_evidence": "Actual squash-merge first parent from GitHub commit API. API pull-request base.sha was 3778dbf6d1a533ab478ecf5ddaa11449a47752b2; not used as baseline."
+  },
+  "allowed_paths": [
+    "slime/agent/adapters/common.py"
+  ],
+  "image_tag": "ai-infra-bench/slime-router-abort:dev",
+  "timeout_seconds": 180,
+  "expected_noop_failure_tests": [
+    "test_router_abort::test_router_cancellation_preserves_unrelated_request[0]",
+    "test_router_abort::test_router_cancellation_preserves_unrelated_request[1]",
+    "test_router_abort::test_failed_peer_does_not_skip_owner[disconnect]",
+    "test_router_abort::test_failed_peer_does_not_skip_owner[error]",
+    "test_router_abort::test_slow_peer_does_not_delay_owner_dispatch",
+    "test_router_abort::test_unusable_directory_entries_are_ignored",
+    "test_router_abort::test_read_timeout_aborts_original_request",
+    "test_router_abort::test_stalled_peer_cleanup_is_bounded"
+  ],
+  "limitations": [
+    "Historical public development task; no contamination-free claim and no model capability baseline.",
+    "SGLang-compatible services are authored protocol fixtures, not the actual router binary or GPU scheduler. The production Slime client and dependency sources are unmodified.",
+    "The timeout test reduces the existing 900-second read timeout to 0.15 seconds without replacing the actual aiohttp socket timer.",
+    "Only the supplied component import closure is packaged; model parsing, sample training, and full rollout integrations are not validated.",
+    "Python packages and base-image digest are pinned; Debian packages resolve through the dated 20261002T000000Z snapshot mirror. The local built-image identity is recorded in qualification.",
+    "CPU Torch wheels are pinned for Linux ARM64 and x86_64; qualification initially covers ARM64 only.",
+    "Submitted Python runs inside the verifier interpreter; separate environments prevent agent filesystem inheritance but do not provide a hardened adversarial grading service."
+  ],
+  "split": "development",
+  "task_family": "slime-miles-rollout-request-cancellation",
+  "related_changes": [
+    "https://github.com/vllm-project/vime/pull/410"
+  ],
+  "version": "0.1.0",
+  "expected_test_count": 14
+}

@@ -1,0 +1,32 @@
+version = "1.0"
+
+[metadata]
+author_name = "AI infrastructure benchmark contributors"
+difficulty = "unknown"
+category = "software-engineering"
+tags = ["ai-infrastructure", "ray", "process-lifecycle", "linux", "cpu", "development"]
+
+[agent]
+network_mode = "no-network"
+timeout_sec = 1800
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 180
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 4096
+storage_mb = 8192
+
+[[artifacts]]
+source = "/workspace/miles/utils/workers/command_actor.py"
+
+[[artifacts]]
+source = "/workspace/miles/utils/workers/ray_worker_manager.py"
+
+[[artifacts]]
+source = "/workspace/miles/utils/workers/worker_spec.py"

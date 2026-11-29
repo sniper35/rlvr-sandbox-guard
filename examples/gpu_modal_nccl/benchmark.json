@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "vllm-nccl-transfer-isolation",
+  "version": "0.1.1",
+  "title": "Weight-update progress after inference-worker communication startup",
+  "scope": "Reduced production-consumer integration: real dense/packed/sparse worker engines, independent trainer/worker processes, CUDA tensors and NCCL; no full model serving or RL training claim",
+  "family_id": "trainer-inference-nccl-communicator-isolation",
+  "source": {
+    "repo": "vllm-project/vllm",
+    "pr": 59500,
+    "url": "https://github.com/vllm-project/vllm/pull/59500",
+    "base_commit": "fcfacc3499b3f45978fc92a1b300f817cd17bb77",
+    "head_commit": "a810316c0894b8a43e53458ae5b14c9ad0b18b5d",
+    "merged_at": "2026-10-02T03:19:29Z",
+    "first_public_at": "2026-09-30T21:52:37Z",
+    "first_public_evidence": "earliest verified public defect/fix narrative found in this bounded survey; earlier exposure may exist",
+    "ai_assistance": "Upstream PR discloses Claude Code assistance. Task/reference authors and evaluators see public development material.",
+    "retrieved_at": "2026-10-02",
+    "source_archive_sha256": "ed6287c91ac5a9cfd994f93ed6a8f83b095d5f591974c2976436c3874fcfc7d2",
+    "reference_patch_sha256": "00f6e277b23fa38fa02e9ac2944438b65912f8f1969212968663bc257b46bb2f"
+  },
+  "allowed_paths": [
+    "vllm/distributed/weight_transfer/nccl_common.py",
+    "vllm/model_executor/determinism/batch_invariant.py",
+    "vllm/utils/nccl.py"
+  ],
+  "image_tag": "ai-infra-bench/vllm-nccl-transfer-isolation:dev",
+  "timeout_seconds": 720,
+  "shm_size_mb": 1024,
+  "pids_limit": 1024,
+  "expected_noop_failure_tests": [
+    "test_invariant_worker_transfers_after_internal_collective"
+  ],
+  "expected_test_count": 8,
+  "limitations": [
+    "Public historical development task; prior solution-family exposure and model difficulty are unknown.",
+    "The model sink is a tiny real torch.nn.Module with a supported copy-based load_weights method, not a vLLM model runner. No serving output or RL convergence claim.",
+    "Trainer process uses the real PyNcclCommunicator and packed producer directly; no HTTP/Ray scheduler is simulated or evaluated.",
+    "CUDA platform and loaded NCCL>=2.29.7 are mandatory preflight conditions. CPU import/library/error-path checks are not GPU qualification.",
+    "Socket-only same-host transport; no RDMA or multi-host networking claim.",
+    "Malformed-rendezvous exception checks use the upstream explicit CPU platform, with the real loaded NCCL library and unchanged production initialization functions.",
+    "Fresh isolated grading rejects patch paths; the in-process verifier is not adversarially hardened against malicious candidate Python.",
+    "Task has not been shown to an evaluated coding model; no capability result is asserted.",
+    "Trusted verifier setup restores only native .so and generated _version.py assets from the exact hash-pinned installed baseline wheel after fresh source replay; it never replaces candidate-edited Python."
+  ],
+  "instruction_audit": {
+    "status": "root_review_approved_2026-10-02_before_gpu_controls_or_model_exposure",
+    "litmus": "A reference cannot be written from the prompt alone: it omits parameter caching, saved-environment state, new helper names and where to change initialization boundaries. Diagnosing the earlier-communication dependence requires reading production worker consumers and the supplied native dependency source.",
+    "scope": "3 interacting production files, 119 raw / 82 code changed lines; no authored implementation scaffold, no filename-count padding.",
+    "neutral_reference": "Original NCCL2.29.7 parameter-loading source, not an authored algorithm/fix recipe."
+  }
+}

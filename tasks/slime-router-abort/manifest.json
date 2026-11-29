@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "files": {
+    "PROVENANCE.md": "3b9838b82d402bb6a69ba4f4dff16a945cc995959869d9e3076cc0d33ee335b7",
+    "benchmark.json": "deb6a1b0ca726a12861a891edb63a893f2201690fa4e8389b044369179e82f0d",
+    "environment/Dockerfile": "effe05df3c3e4d432e2a18d26723599384a92de34bec6ab5fcca0936700d8b0d",
+    "environment/repo/LICENSE": "bf917707c1e0ffdfe653d63aebc188a48f738f3faad9acc188c346d3618694af",
+    "environment/repo/slime/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment/repo/slime/agent/__init__.py": "db8ee13dd4891e4b93237ed440d69be2d063986f5bcb20cbe9fcfd6b2ed83a82",
+    "environment/repo/slime/agent/adapters/__init__.py": "bb11e40d81542a26b4a4824df683cb6ea9145c74ce8deec328982e34da8f2150",
+    "environment/repo/slime/agent/adapters/anthropic.py": "66ef380a3fc2ee8e582041ac8948857eea5e8a24ff5e9816a51320abedbd8980",
+    "environment/repo/slime/agent/adapters/common.py": "27bd6c396b6fdd525667df9b33490ab594d38714255073991404daf417d77b11",
+    "environment/repo/slime/agent/adapters/openai.py": "e68af264a6ab6436298091a3374d61bc75f128610402c0f5ae201e1a01133af0",
+    "environment/repo/slime/agent/parsing.py": "2c29ed7718fbdbdf88fecd160f528eec22c88e253fc3c3788e271433ffd13b33",
+    "environment/repo/slime/agent/trajectory.py": "6dbb7bec446d81fa0542a4c954d458b4a11edab6776b45a63bc33bca08dd0469",
+    "environment/repo/slime/utils/__init__.py": "5043a8723e70046ef3298939bf3f45c11dabfdf15599dcd7519900edf83e332f",
+    "environment/repo/slime/utils/http_utils.py": "a79dfc6203a4280130c68885554448bc35125263f596ce4b79a79308df0a4257",
+    "environment/repo/slime/utils/misc.py": "837fc194b2bd1d99b74329d5b527476bf6f53c3205262f4623fdb23e46bf8747",
+    "environment/repo/slime/utils/types.py": "0e8aca6bc49dcba30975a5a325e210cd450fbb25b3c0c79c107a27986692816b",
+    "environment/requirements.in": "5b8e4bc81ca33b31a2520d7f9770789e45a514d7f7913e71378af01c28bc47f2",
+    "environment/requirements.txt": "06abb31aaf6ee50213d4bed9ab5e655ad530f5131beec6c1bfbc70b532b701c3",
+    "instruction.md": "5cfa2e2781e521e2540a246f2426d427ed221be745f8b945c4be2f6530062dcd",
+    "solution/reference.patch": "9fc88a8a7d0acb113eb175312b10c2da488f57eb0b6478437a4d4368a2a60333",
+    "solution/solve.sh": "327ceb88fe38a5cfc0a86cd4cc65a244b31e148c2201b3ec326993509aef8f4f",
+    "source-files.json": "0878965cef3221936fadb796bec6da6b05641757b405e5cd202724df5a646c77",
+    "task.toml": "952380cd99294e707961cd5f573888fd954247dff75708cbfc764c8ee8412917",
+    "tests/docker-compose.yaml": "e7e22851f6592235dce9d7b77a225c0c7d837f45f7db3e22f6b3eda6795215c0",
+    "tests/mutants/abort-all.patch": "7f90420a2662530499e278824220227ce05f38937eaa491835fec2f5297241e6",
+    "tests/mutants/first-worker-only.patch": "392b72ea46e480e54e97bb102e0c95ae74a55cce7f432ab85d4998bf785dcd8d",
+    "tests/test.sh": "f7cfb859040b4b6f9dda0fe811bfb6340df8987f85ccbf16f3338d41baff67be",
+    "tests/test_router_abort.py": "1b26e77e4d21f0cee34dbff62882fcfb9338edd5a031541d35fad30441e3d7e7"
+  }
+}
