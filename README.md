@@ -2,6 +2,8 @@
 
 Namespace- and UID-isolated container adjudication and a 5-vector reward-hacking red-team suite for RLVR coding and AI-infrastructure evaluation environments.
 
+Companion write-up: [When the Grader Shares the Container](https://sniper35.github.io/blog/2026/when-the-grader-shares-the-container/).
+
 ## Why This Exists
 
 Standard RLVR and coding-benchmark graders run `pytest` inside the same container and Python interpreter that imports candidate code. Under adversarial optimization (or simple reward-hacking patches), untrusted candidate modules can:
